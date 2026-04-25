@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Industry Report — April 25, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: #f4f5f7;
+      color: #1a1a2e;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #0d1b2a;
+      color: #fff;
+      padding: 18px 32px 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      border-bottom: 3px solid #e8431a;
+    }
+    header h1 { font-size: 22px; letter-spacing: -0.5px; font-weight: 800; }
+    header .date {
+      font-size: 11px;
+      color: #a0aec0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    header .tagline { font-size: 11px; color: #e8431a; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── Layout ── */
+    .wrapper { max-width: 960px; margin: 0 auto; padding: 20px 24px 32px; }
+
+    /* ── Market Ticker ── */
+    .ticker {
+      background: #0d1b2a;
+      color: #fff;
+      font-size: 11px;
+      padding: 6px 32px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .ticker span { color: #a0aec0; }
+    .ticker .up { color: #38d39f; font-weight: 700; }
+    .ticker .dn { color: #fc5c65; font-weight: 700; }
+
+    /* ── Section headings ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 10px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .section-icon {
+      width: 26px; height: 26px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+    .icon-finance  { background: #ebf4ff; }
+    .icon-fintech  { background: #f0fff4; }
+    .icon-tech     { background: #fff5f5; }
+    .section-header h2 { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #1a1a2e; }
+    .section-header .pill {
+      margin-left: auto;
+      font-size: 10px;
+      background: #e2e8f0;
+      color: #4a5568;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* ── Cards grid ── */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px 14px;
+      border-left: 4px solid #cbd5e0;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .card.highlight { border-left-color: #e8431a; }
+    .card.green     { border-left-color: #38d39f; }
+    .card.blue      { border-left-color: #4299e1; }
+    .card.purple    { border-left-color: #9f7aea; }
+    .card.orange    { border-left-color: #ed8936; }
+
+    .card .label {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #718096;
+      margin-bottom: 4px;
+    }
+    .card h3 { font-size: 12.5px; font-weight: 700; line-height: 1.35; margin-bottom: 5px; color: #1a202c; }
+    .card p  { font-size: 11.5px; color: #4a5568; line-height: 1.5; }
+    .card .ticker-tag {
+      display: inline-block;
+      background: #edf2f7;
+      color: #2d3748;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+    .card .move {
+      font-size: 11px; font-weight: 700; float: right;
+    }
+    .card .move.up { color: #38d39f; }
+    .card .card .move.dn { color: #fc5c65; }
+
+    /* ── Full-width card ── */
+    .card.full { grid-column: 1 / -1; }
+
+    /* ── Numbers ── */
+    .stat-row { display: flex; gap: 10px; margin: 10px 0; }
+    .stat { background: #fff; border-radius: 8px; flex: 1; padding: 10px 14px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .stat .val { font-size: 20px; font-weight: 800; color: #1a1a2e; }
+    .stat .val.up { color: #38d39f; }
+    .stat .val.dn { color: #fc5c65; }
+    .stat .lbl { font-size: 10px; color: #718096; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid #e2e8f0;
+      margin-top: 28px;
+      padding-top: 12px;
+      font-size: 10px;
+      color: #a0aec0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .wrapper { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="tagline">Executive Briefing</div>
+    <h1>Daily Industry Report</h1>
+  </div>
+  <div class="date">Friday, April 25, 2026 &nbsp;|&nbsp; Finance &bull; Fintech &bull; Tech</div>
+</header>
+
+<div class="ticker">
+  <span>MARKETS:</span>
+  <span>S&amp;P 500 <span class="up">+0.80%</span></span>
+  <span>NVDA <span class="up">+4.32%</span></span>
+  <span>QCOM <span class="up">+11.12%</span></span>
+  <span>INTC <span class="up">+25%</span></span>
+  <span>HON <span class="dn">−5.60%</span></span>
+  <span>NFLX <span class="up">+1.1%</span></span>
+  <span>TSLA <span class="up">▲</span></span>
+</div>
+
+<div class="wrapper">
+
+  <!-- ═══════════════════════════ FINANCE ═══════════════════════════ -->
+  <div class="section-header">
+    <div class="section-icon icon-finance">💰</div>
+    <h2>Finance</h2>
+    <div class="pill">Earnings &bull; Markets &bull; Capital</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="val up">+25%</div><div class="lbl">Intel 1-day gain</div></div>
+    <div class="stat"><div class="val">$25B</div><div class="lbl">Netflix buyback auth.</div></div>
+    <div class="stat"><div class="val up">+3%</div><div class="lbl">P&G organic sales</div></div>
+    <div class="stat"><div class="val dn">−5.6%</div><div class="lbl">Honeywell drop</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card highlight">
+      <div class="label">Earnings Beat</div>
+      <span class="ticker-tag">INTC</span><span class="move up">+25%</span>
+      <h3>Intel Surges on Q1 Beat &amp; AI Tailwind</h3>
+      <p>Intel reported better-than-anticipated Q1 earnings, crediting its Data Center CPU segment as a growing pillar of AI infrastructure. The company issued a positive Q2 outlook, sending shares to their best single-day gain in years.</p>
+    </div>
+
+    <div class="card green">
+      <div class="label">Dividend &amp; Returns</div>
+      <span class="ticker-tag">PG</span>
+      <h3>Procter &amp; Gamble Posts Solid Q3; Raises Dividend</h3>
+      <p>P&amp;G reported organic sales growth of more than 3% year-over-year and announced a 3% dividend increase — its seventh consecutive annual hike — signaling continued confidence in consumer demand.</p>
+    </div>
+
+    <div class="card blue">
+      <div class="label">Capital Returns</div>
+      <span class="ticker-tag">NFLX</span><span class="move up">+1.1%</span>
+      <h3>Netflix Authorizes $25B Share Buyback</h3>
+      <p>A new regulatory filing revealed Netflix's board authorized an additional $25 billion in share repurchases, reinforcing management's confidence in the company's long-term free cash flow trajectory.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">Earnings Miss</div>
+      <span class="ticker-tag">HON</span><span class="move dn" style="color:#fc5c65">−5.6%</span>
+      <h3>Honeywell Beats EPS but Misses Revenue; Weak Q2 Guide</h3>
+      <p>Adjusted EPS of $2.45 edged the $2.32 estimate, but revenue fell below consensus. Q2 EPS guidance of $2.35–$2.45 trailed the FactSet forecast of $2.56, pressuring shares.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ FINTECH ═══════════════════════════ -->
+  <div class="section-header">
+    <div class="section-icon icon-fintech">💳</div>
+    <h2>Fintech</h2>
+    <div class="pill">Payments &bull; Banking &bull; Regulation</div>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="card highlight">
+      <div class="label">Policy &bull; UK Fintech Week</div>
+      <h3>UK Backs Stablecoin Regulation &amp; AI-Agent Payments</h3>
+      <p>The UK government unveiled a sweeping payments package during Fintech Week, introducing a framework to regulate stablecoins used in payments and directing regulators to explore how AI agents will autonomously initiate payment transactions — a first globally.</p>
+    </div>
+
+    <div class="card green">
+      <div class="label">Payments Expansion</div>
+      <h3>Nuvei Launches Direct Acquiring in Mexico</h3>
+      <p>Nuvei activated locally licensed card-acquiring infrastructure in Mexico, allowing merchants to process transactions natively, improve approval rates, and reduce cross-border complexity.</p>
+    </div>
+
+    <div class="card blue">
+      <div class="label">Cross-Border Rails</div>
+      <h3>ClearBank &times; Tazapay: UK &amp; EU Rails to APAC</h3>
+      <p>ClearBank partnered with Singapore-based Tazapay to provide real-time UK and European payment rails for cross-border settlement, connecting Southeast Asian businesses directly to Western markets.</p>
+    </div>
+
+    <div class="card orange">
+      <div class="label">BNPL &bull; LatAm</div>
+      <h3>Addi Raises $150M Credit Facility via JPMorgan</h3>
+      <p>Colombia-based BNPL lender Addi secured a $150M structured credit facility led by JP Morgan to accelerate its buy-now-pay-later operations across Latin America.</p>
+    </div>
+
+    <div class="card purple">
+      <div class="label">Digital Identity</div>
+      <h3>Fintechs Push Bill for Federal Payment Rail Access</h3>
+      <p>A coalition of fintech firms is lobbying Congress for direct access to Federal Reserve payment rails, arguing current restrictions give banks an unfair settlement-speed advantage. Digital identity is also emerging as a core embedded layer across open banking and digital asset ecosystems.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">Wholesale Finance</div>
+      <h3>UK Names Tokenised Markets Champion</h3>
+      <p>Chris Woolard CBE was appointed as the UK's Wholesale Digital Markets Champion to spearhead tokenisation of wholesale financial markets, aiming to improve efficiency and competitiveness in institutional finance.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ TECH ═══════════════════════════ -->
+  <div class="section-header">
+    <div class="section-icon icon-tech">⚙️</div>
+    <h2>Technology</h2>
+    <div class="pill">AI &bull; Hardware &bull; Robotics &bull; Products</div>
+  </div>
+
+  <div class="grid">
+    <div class="card highlight">
+      <div class="label">AI Investment &bull; Cloud</div>
+      <h3>Amazon Deepens Anthropic Bet to $33B+</h3>
+      <p>Amazon confirmed a $5B immediate tranche in AI startup Anthropic, with up to $20B more tied to milestones — bringing total commitment above $33B. Anthropic in return pledged $100B+ in AWS spending over 10 years for compute, chips, and model training.</p>
+    </div>
+
+    <div class="card green">
+      <div class="label">Open-Source AI</div>
+      <h3>DeepSeek Previews V4: 1.6T-Parameter Pro &amp; Flash</h3>
+      <p>DeepSeek's V4 model family debuts in two variants: a 1.6-trillion-parameter Pro and a lighter Flash with a 1-million-token context window. It tops open-source world-knowledge benchmarks and trails only Google Gemini-Pro-3.1 among closed leaders.</p>
+    </div>
+
+    <div class="card blue">
+      <div class="label">Autonomous Vehicles</div>
+      <h3>Tesla Triples 2026 CapEx to $25B+ for Robotaxis &amp; Optimus</h3>
+      <p>Tesla raised its 2026 capital spending plan to more than $25B — nearly 3× last year's $8.53B — targeting Cybercab robotaxi production later this year, Optimus humanoid robots, and self-driving tech. Robotaxi rollout in select U.S. cities is on track.</p>
+    </div>
+
+    <div class="card orange">
+      <div class="label">Robotics &bull; Aviation</div>
+      <h3>Reliable Robotics Raises $160M Toward FAA Cargo Approval</h3>
+      <p>Automated cargo aircraft startup Reliable Robotics closed a $160M funding round, pushing valuation to nearly $1B as it advances toward FAA certification for fully automated cargo flights in the US.</p>
+    </div>
+
+    <div class="card purple">
+      <div class="label">Autonomous Vehicles &bull; China</div>
+      <h3>Pony.ai Reveals Gen-7 Lower-Cost Robotaxi at Auto China 2026</h3>
+      <p>Pony.ai used Auto China 2026 in Beijing to unveil its Gen-7 robotaxi platform — a cost-reduced vehicle paired with an upgraded autonomous-driving stack — as the company pushes toward broader commercial deployment.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">Consumer Hardware</div>
+      <h3>Apple Pipeline: 15+ New Devices Confirmed for 2026</h3>
+      <p>Analyst Mark Gurman reports Apple has "six major new product categories" in development this year. Confirmed launches include new iPhones, Apple Watches, and a wave of smart home devices, signaling one of the company's heaviest hardware years on record.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <footer>
+    <div>Sources: Yahoo Finance &bull; CNBC &bull; FinTech Futures &bull; The Paypers &bull; fintech.global &bull; PR Newswire &bull; Payments Dive &bull; TechStartups &bull; BGR &bull; 9to5Mac</div>
+    <div>Report generated April 25, 2026 &nbsp;&bull;&nbsp; For internal executive use only</div>
+  </footer>
+
+</div>
+</body>
+</html>
